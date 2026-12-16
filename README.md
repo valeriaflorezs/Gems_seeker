@@ -1,66 +1,52 @@
-# 💎 Gems Seeker: Videojuego Educativo con Árbol Binario de Búsqueda
+# Gems Seeker: Educational Game Built on a Binary Search Tree
 
-## ℹ️ Resumen del Proyecto
+**English** · [Español](README.es.md)
 
-Gems Seeker es un videojuego educativo y recreativo, diseñado para niños, cuyo objetivo principal es **estimular la lógica, la atención y la estrategia** mediante un entorno lúdico y amigable.
+2D educational adventure and puzzle game for school-age children, built with Pygame for the Data Structures 2 course. The player's inventory is a **binary search tree (BST) implemented from scratch**, keyed by each gem's power, and every game mechanic maps to a BST operation.
 
-El núcleo de la jugabilidad y la complejidad técnica del proyecto reside en la implementación desde cero de un **Árbol Binario de Búsqueda (BST)** que actúa como el **inventario dinámico** del jugador, donde el poder de la gema es la clave de ordenamiento.
+## BST operations in the game
 
-* **Género:** Aventura / Puzzle educativo
-* **Público Objetivo:** Niños y niñas en edad escolar
-* **Materia:** Estructura de Datos 2
+| BST operation | Game mechanic |
+|---|---|
+| Insert | Collecting a new gem |
+| Search | Traps and chests ask for a gem of an exact power |
+| Delete (successor / predecessor) | An enemy takes a gem; if the exact one is missing, the closest node in power is removed |
+| Maximum | The exit portal consumes the most powerful gem (`encontrar_maximo()`) |
+| Traversals | Inventory view in in-order, pre-order and post-order |
+| Closest match | If the exact gem for a chest is missing, the closest available power is used |
 
-## 🛠️ Stack Tecnológico
+## Controls
 
-| Componente | Tecnología | Propósito |
-| :--- | :--- | :--- |
-| **Lenguaje Base** | Python | Lógica central del juego y manejo de datos. |
-| **Motor de Juego** | Pygame | Interfaz gráfica 2D, manejo de sprites y eventos. |
-| **Estructura Central** | **Árbol Binario de Búsqueda (BST)** | Gestiona el inventario de gemas (basado en el nivel de `poder`). |
+- `W` `A` `S` `D` or arrow keys: move
+- `Space`: trigger a special event (trap, special gem or search)
+- `I`, `P`, `O`: show the inventory with each BST traversal
 
-## 💻 Integración de Estructuras de Datos (BST)
+## Tech stack
 
-La jugabilidad está directamente ligada a las operaciones del BST, logrando unir la teoría y la práctica en una experiencia lúdica y formativa.
+Python 3 · Pygame · custom BST (`core/arbol_bst.py`, `core/nodo.py`)
 
-| Operación BST | Aplicación en el Juego |
-| :--- | :--- |
-| **Inserción** | Recolección de nuevas gemas. |
-| **Búsqueda** | El **evento Trampa** y la apertura de **Cofres** requieren buscar la gema exacta por su nivel de poder. |
-| **Eliminación (Sucesor/Predecesor)** | Mecánica de **Enemigo** (si no se tiene la gema solicitada, se elimina el nodo más cercano en poder). |
-| **Mínimo / Máximo** | El **Portal de Salida** consume la gema de **mayor poder** (`encontrar_maximo()`). |
-| **Recorridos** | Visualización del Inventario detallado (recorridos `Inorden`, `Preorden` y `Postorden`). |
-| **Lógica Cercana** | Si no se tiene la gema exacta para un Cofre, se busca la gema **más cercana** en poder disponible en el inventario. |
+## Getting started
 
-## 🎮 Mecánicas de Juego
+```bash
+git clone https://github.com/valeriaflorezs/Gems_seeker.git
+cd Gems_seeker
+pip install pygame
+python main.py
+```
 
-El juego desafía al usuario a aplicar la lógica de datos de forma intuitiva:
+## Project structure
 
-* **Cofres:** Requieren una gema con un poder específico (exacto o cercano) para ser abiertos.
-* **Enemigos:** Al atrapar al jugador, solicitan una gema. Si no se tiene la gema exacta, el juego busca y elimina el nodo sucesor o predecesor en el árbol para poder continuar.
-* **Portal Final:** Se requiere eliminar la gema más poderosa del inventario para cruzar y ganar la partida.
+```
+main.py          # entry point
+core/            # BST and node classes
+game/            # world, entities and game loop
+assets/sprites/  # gems, enemies, chests, portal
+docs/            # project document (Spanish)
+```
 
-## 🚀 Ejecución Local
+## Authors
 
-**Requisitos:** Asegúrate de tener Python 3.x y Pygame instalados.
-
-1.  Clona el repositorio:
-    ```bash
-    git clone [https://github.com/tu-usuario/Gems_seeker.git](https://github.com/tu-usuario/Gems_seeker.git)
-    ```
-2.  Ejecuta el juego:
-    ```bash
-    python main.py
-    ```
-
-**Controles Principales:**
-
-* `W`/`A`/`S`/`D` o flechas: Movimiento.
-* `ESPACIO`: Ejecutar evento especial (Trampa, Gema Especial o Búsqueda).
-* `I`, `P`, `O`: Mostrar el inventario usando los diferentes recorridos del BST.
-
-## 👥 Autoras
-
-* Katherin Barrera
-* Nátaly Cárdenas
-* **Valeria Florez**
-* Laura Rivera
+- **Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
+- Katherin Barrera López
+- Nátaly Cárdenas
+- Laura Rivera
